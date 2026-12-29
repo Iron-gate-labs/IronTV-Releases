@@ -1,0 +1,52 @@
+IronTV 1.3.1 for Intel Macs with macOS 10.15 Catalina or later
+==============================================================
+
+INSTALL
+1. Copy the ZIP from the USB stick to the Mac (for example to Downloads) and
+   double-click it there.
+2. Drag IronTV.app into Applications, or to any other folder.
+3. Double-click IronTV. Nothing else has to be installed.
+
+IF macOS REFUSES TO OPEN IT
+IronTV is not signed with an Apple developer certificate and not checked by
+Apple. If macOS says that it cannot verify the developer:
+- Control-click (right-click) IronTV.app, choose Open, then Open again. This is
+  needed once. System Preferences > Security & Privacy > General also shows
+  "Open Anyway" after a refused start.
+- If that does not help, this Terminal command clears the download mark of this
+  one application:   xattr -dr com.apple.quarantine /Applications/IronTV.app
+Gatekeeper stays on for everything else; there is no need to switch it off.
+
+QUESTIONS macOS MAY ASK
+- Access to Desktop, Documents, Downloads, removable or network drives: only when
+  you open media there. IronTV never changes media files.
+- The keychain: IronTV keeps playlist and server passwords there. A newer
+  IronTV may cause one more question; "Always Allow" is fine.
+- Control of "System Events": only if you shut down the Mac from IronTV Lounge.
+
+PORTABLE MODE
+Create a folder named "IronTV Data" next to IronTV.app. While it exists,
+everything (library, settings) is stored in it. The keychain is not used then,
+so passwords are in a file in that folder: keep it private. If it
+is ignored, macOS is running a protected copy: move IronTV.app to another
+folder with the Finder once, then start it again.
+Otherwise the data is in ~/Library/Application Support/IronGateLabs/IronTV.
+
+IF THE PICTURE STAYS BLACK, OR THE PROGRAM CLOSES WHILE STARTING A VIDEO
+Start it with the simpler drawing method, in Terminal:
+   open -a /Applications/IronTV.app --args --safe-mode
+If that works, set Settings > Playback > Video output to "Software (compatible)"
+and restart IronTV normally.
+
+SMB
+Add servers in IronTV with their name or address, for example smb://nas/Media.
+Shares already connected in the Finder can be used too (under /Volumes).
+
+This version was cross-built and checked on Linux. It had not been run on a Mac
+when it was packed. Licenses: IronTV.app/Contents/Resources/licenses.
+
+REPLACING BUNDLED LIBRARIES
+Qt, VLC, SDL2, TagLib and libsmb2 are separate files inside IronTV.app.
+After replacing one of them, seal the application again with an ad-hoc signature:
+   codesign --force --deep --sign - /Applications/IronTV.app
+The corresponding source for those libraries is published with the IronTV release.

@@ -1,0 +1,25 @@
+IronTV 1.3.1 | Windows x86_64
+Your television. Your media. Your rules.
+
+Extract the whole ZIP to a folder your Windows user can write. Open
+irontv.exe. No installer or administrator privileges are needed. Keep the
+runtime DLLs and plugin folders beside the executable.
+
+  irontv.exe --desktop
+  irontv.exe --lounge
+  irontv.exe --portable
+  irontv.exe --safe-mode --data-dir "%TEMP%\IronTV-evaluation"
+
+Intended for Windows 10 version 1809 or later on x86_64. The package includes
+Qt 6.8.3, VLC 3.0.24, SDL2 2.32.10, shared TagLib, shared libsmb2 and the
+MinGW runtime DLLs. It uses the host Universal CRT.
+
+This is a Linux-hosted MinGW cross-build. Desktop and Lounge started in
+disposable Wine profiles. Wine verification is not native Windows acceptance.
+Physical Windows runtime testing is still required.
+
+IronTV does not include channels or an IPTV subscription. Add only sources
+you are authorized to use.
+
+Qt, VLC, TagLib and libsmb2 are separate DLLs and can be replaced.
+Corresponding source for those libraries is published with this release.
