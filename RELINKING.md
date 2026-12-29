@@ -10,7 +10,9 @@ The standalone Linux executable uses host Qt, VLC, and TagLib. Keep `libsmb2.so.
 
 ## Windows
 
-Qt, VLC, SDL2, TagLib, and libsmb2 are separate DLLs beside `irontv.exe`. Replace a DLL with a compatible build of the same ABI and start IronTV again.
+Qt, VLC, SDL2, TagLib, libsmb2, and the MinGW runtime DLLs are separate files beside `irontv.exe`. Replace a DLL with a compatible build of the same ABI and start IronTV again.
+
+The shipped libsmb2 library includes the MinGW compatibility changes in the corresponding-source archive under `patches/libsmb2/`. The Windows runtime DLLs are GCC 16.2.0 and mingw-w64 14.0.0; their source and build materials are in that same archive.
 
 ## macOS Catalina
 

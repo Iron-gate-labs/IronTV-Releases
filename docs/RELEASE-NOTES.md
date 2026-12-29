@@ -30,14 +30,12 @@ Your television. Your media. Your rules.
 | `IronTV-1.3.1-linux-x86_64.tar.gz` | Portable Linux folder with bundled runtime libraries. |
 | `IronTV-1.3.1-Windows-x86_64.zip` | Portable Windows folder. No installer and no administrator rights. |
 | `IronTV-1.3.1-macOS-Catalina-x86_64.zip` | Intel Mac application for macOS 10.15 or later. |
-| `IronTV-1.3.1-corresponding-source.tar.part00` and `.part01` | Corresponding source for the libraries shipped in those packages. GitHub limits each release file to 2 GiB, so the archive is split. |
+| `IronTV-1.3.1-corresponding-source.tar` | Corresponding source for the libraries shipped in those packages. |
 | `SHA256SUMS-1.3.1` | SHA-256 checksums. |
 
-Join the corresponding-source parts with:
+## Corresponding-source correction
 
-```
-cat IronTV-1.3.1-corresponding-source.tar.part00 IronTV-1.3.1-corresponding-source.tar.part01 > IronTV-1.3.1-corresponding-source.tar
-```
+The first 1.3.1 publication split the corresponding-source archive into two parts because that archive exceeded GitHub's 2 GiB asset limit. The corrected archive is a single file. It removes duplicate and unshipped material, and it adds the modified libsmb2 files and the MinGW GCC 16.2.0 source used for the Windows runtime DLLs. The application packages and their SHA-256 hashes are unchanged. The version remains 1.3.1.
 
 ## Known limitations
 

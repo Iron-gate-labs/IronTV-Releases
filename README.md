@@ -18,7 +18,7 @@ Release files are attached to [GitHub Releases](https://github.com/Iron-gate-lab
 | `IronTV-1.3.1-linux-x86_64.tar.gz` | Portable Linux folder with bundled runtime libraries. |
 | `IronTV-1.3.1-Windows-x86_64.zip` | Portable Windows folder. |
 | `IronTV-1.3.1-macOS-Catalina-x86_64.zip` | Intel Mac application for macOS 10.15 or later. |
-| `IronTV-1.3.1-corresponding-source.tar.part00` and `.part01` | Corresponding source for the bundled libraries. |
+| `IronTV-1.3.1-corresponding-source.tar` | Corresponding source for the bundled libraries. |
 | `SHA256SUMS` | SHA-256 checksums. |
 
 Verify a download with `sha256sum -c SHA256SUMS`.

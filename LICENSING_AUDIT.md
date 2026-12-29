@@ -39,16 +39,22 @@ Iron Gate Labs keeps the corresponding source for the shipped libraries under
 its own control and publishes that bundle with the release:
 
 - Official Qt, VLC, SDL2, TagLib, zlib, utf8cpp and libsmb2 sources for the
-  Windows and Catalina packages.
-- VLC 3.0.24 contrib sources named by that release's contrib rules, including
-  the GPL codec sources. Growl and WiX are Windows VLC build tools and are not
-  part of the shipped runtime.
+  Windows and Catalina packages, plus the MinGW compatibility changes applied
+  to libsmb2 6.0.0.
+- VLC 3.0.24 contrib sources for the libraries linked into the shipped Windows
+  and Catalina plugins, including statically linked components.
 - For the Linux portable folder, the packaging sources and upstream tarballs
   for the CachyOS package versions that were bundled, including the CachyOS
   rebuild recipes where the Arch tag no longer matches the installed pkgrel.
-- GCC 16.2.1 sources for the bundled `libgcc`, `libstdc++` and `libgomp`
+- GCC 16.2.1 sources for the bundled Linux `libgcc`, `libstdc++` and `libgomp`
   runtime libraries. Those libraries are also covered by the GCC Runtime
   Library Exception.
+- GCC 16.2.0 sources and packaging materials for the Windows
+  `libgcc_s_seh-1.dll` and `libstdc++-6.dll` runtime libraries, and mingw-w64
+  14.0.0 source for `libwinpthread-1.dll`.
+
+The corresponding-source archive published with 1.3.1 was later corrected.
+The application packages were not rebuilt.
 
 A recipient can replace a shared library and, on Catalina, re-seal the app
 with `codesign --force --deep --sign - IronTV.app`. Static relink kits are no
